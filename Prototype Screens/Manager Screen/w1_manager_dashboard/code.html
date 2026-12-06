@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W1 - Manager Dashboard | PromiseTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0F766E',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#CCFBF1',
+        'on-accent-container': '#115E59',
+        'status-open': '#1D4ED8',
+        'status-open-bg': '#DBEAFE',
+        'status-open-text': '#1E3A8A',
+        'status-due': '#C2410C',
+        'status-due-bg': '#FFEDD5',
+        'status-due-text': '#9A3412',
+        'status-overdue': '#B91C1C',
+        'status-overdue-bg': '#FEE2E2',
+        'status-overdue-text': '#7F1D1D',
+        'status-fulfilled': '#15803D',
+        'status-fulfilled-bg': '#DCFCE7',
+        'status-fulfilled-text': '#14532D',
+        'status-partial': '#7E22CE',
+        'status-partial-bg': '#F3E8FF',
+        'status-partial-text': '#581C87',
+        'status-rescheduled': '#475569',
+        'status-rescheduled-bg': '#F1F5F9',
+        'status-rescheduled-text': '#334155',
+        'light-primary': '#0F2942',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9F1FF',
+        'light-on-primary-container': '#0F2942',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#002682',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#003732',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E6E8EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E2EA',
+        'light-on-surface-variant': '#43474D',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C3C6CE',
+        'light-inverse-surface': '#0F2942',
+        'light-inverse-on-surface': '#F7F9FB',
+        'light-inverse-primary': '#B0C9E8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'desktop-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside class="w-60 shrink-0 bg-light-primary text-light-on-primary min-h-[1024px] flex flex-col justify-between hidden lg:flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-4 flex flex-col gap-6">
+        <div class="flex items-center gap-2.5 px-2 pt-1">
+          <span class="material-symbols-outlined text-[24px] text-light-inverse-primary" aria-hidden="true">handshake</span>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md">PromiseTrack</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-primary">Manager Portal</p>
+          </div>
+        </div>
+        <nav aria-label="Manager web navigation" class="flex flex-col gap-1">
+          <a href="../w1-manager-dashboard/ManagerDashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-secondary text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../w2-commitment-management/CommitmentManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-inverse-on-surface hover:bg-light-secondary/40 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Commitments</span>
+          </a>
+          <a href="../w4-follow-up-monitoring/FollowUpMonitoring.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-inverse-on-surface hover:bg-light-secondary/40 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Follow-ups</span>
+          </a>
+          <a href="../w5-team-performance/TeamPerformance.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-inverse-on-surface hover:bg-light-secondary/40 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Team Performance</span>
+          </a>
+          <a href="../w6-customer-intelligence/CustomerIntelligence.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-inverse-on-surface hover:bg-light-secondary/40 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Customers</span>
+          </a>
+          <a href="../w7-reports-analytics/ReportsAnalytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-inverse-on-surface hover:bg-light-secondary/40 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </a>
+          <a href="../w8-user-role-management/UserRoleManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-inverse-on-surface hover:bg-light-secondary/40 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">User &amp; Roles</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-light-secondary/40 flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">SK</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md truncate">Demo Manager</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-primary truncate">Regional Manager</p>
+          </div>
+        </div>
+        <a href="../m1-login/Login.html" class="text-label-sm font-label text-light-inverse-primary hover:underline flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smartphone</span>
+          <span data-design-text-token="label-sm">Switch to Field Mobile App</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="bg-light-surface border-b border-light-outline-variant px-6 h-16 flex items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Commitment Intelligence Dashboard</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Maharashtra West Hierarchy • Updated 04 Dec 2026</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="../w7-reports-analytics/ReportsAnalytics.html" class="min-h-[40px] px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-primary hover:bg-light-surface-container-low inline-flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Export Summary</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-6 flex flex-col gap-6">
+        <!-- Multi-Filter Bar -->
+        <section aria-label="Dashboard filters" class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+          <select id="f-date" aria-label="Date Range" class="min-h-[40px] px-2.5 py-1.5 rounded border border-light-outline-variant text-body-sm">
+            <option value="dec">Dec 2026 (MTD)</option>
+            <option value="q4">Q4 2026</option>
+            <option value="nov">Nov 2026</option>
+          </select>
+          <select id="f-region" aria-label="Region" class="min-h-[40px] px-2.5 py-1.5 rounded border border-light-outline-variant text-body-sm">
+            <option value="all">All Regions</option>
+            <option value="west">Maharashtra West</option>
+            <option value="central">Maharashtra Central</option>
+          </select>
+          <select id="f-territory" aria-label="Territory" class="min-h-[40px] px-2.5 py-1.5 rounded border border-light-outline-variant text-body-sm">
+            <option value="all">All Territories</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Nashik">Nashik</option>
+          </select>
+          <select id="f-rep" aria-label="Sales Representative" class="min-h-[40px] px-2.5 py-1.5 rounded border border-light-outline-variant text-body-sm">
+            <option value="all">All Reps</option>
+            <option value="Demo Representative">Demo Representative</option>
+            <option value="Demo Rep Two">Demo Rep Two</option>
+            <option value="Demo Rep Three">Demo Rep Three</option>
+          </select>
+          <select id="f-customer" aria-label="Customer" class="min-h-[40px] px-2.5 py-1.5 rounded border border-light-outline-variant text-body-sm">
+            <option value="all">All Customers</option>
+            <option value="Northstar Wholesale">Northstar Wholesale</option>
+            <option value="Harborline Distributors">Harborline Distributors</option>
+            <option value="Evergreen Trade Co.">Evergreen Trade Co.</option>
+          </select>
+          <select id="f-type" aria-label="Commitment Type" class="min-h-[40px] px-2.5 py-1.5 rounded border border-light-outline-variant text-body-sm">
+            <option value="all">All Types</option>
+            <option value="Future Order">Future Order</option>
+            <option value="Payment">Payment</option>
+            <option value="Purchase Decision">Purchase Decision</option>
+          </select>
+          <select id="f-status" aria-label="Status" class="min-h-[40px] px-2.5 py-1.5 rounded border border-light-outline-variant text-body-sm">
+            <option value="all">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="Due">Due Today</option>
+            <option value="Overdue">Overdue</option>
+            <option value="Fulfilled">Fulfilled</option>
+            <option value="Partially Fulfilled">Partially Fulfilled</option>
+          </select>
+        </section>
+
+        <!-- 6 Top-Level KPI Cards -->
+        <section aria-label="Key metrics" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Commitments</span>
+            <p id="kpi-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">142</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹68.4L promised</span>
+          </article>
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-status-open-text">Pending</span>
+            <p id="kpi-pending" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-status-open-text tabular-nums">48</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹22.1L open</span>
+          </article>
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-status-due-text">Due Today</span>
+            <p id="kpi-due" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-status-due-text tabular-nums">11</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹8.4L due</span>
+          </article>
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-status-overdue-text">Overdue</span>
+            <p id="kpi-overdue" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-status-overdue-text tabular-nums">9</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-overdue-text">Immediate action</span>
+          </article>
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-status-fulfilled-text">Fulfilled</span>
+            <p id="kpi-fulfilled" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-status-fulfilled-text tabular-nums">74</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹41.2L realized</span>
+          </article>
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent">Fulfilment Rate</span>
+            <p id="kpi-rate" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-accent tabular-nums">78.4%</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-fulfilled-text tabular-nums">+4.2% vs Nov</span>
+          </article>
+        </section>
+
+        <!-- Charts Row 1: Promised vs Actual Orders & Payments + Status Distribution -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Promised vs Actual Order Value -->
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface whitespace-nowrap">Promised vs Actual Orders</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent tabular-nums shrink-0 whitespace-nowrap">81% realized</span>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Promised Order Value</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">₹44,50,000</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container">
+                  <div class="h-3 rounded-full bg-light-primary" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Actual Order Value</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-accent tabular-nums">₹36,05,000</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container">
+                  <div class="h-3 rounded-full bg-accent" style="width: 81%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-light-surface-container flex justify-between text-body-sm text-light-on-surface-variant">
+              <span data-design-text-token="body-sm">Variance</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-status-due-text tabular-nums">-₹8,45,000</span>
+            </div>
+          </article>
+
+          <!-- Promised vs Actual Payment Value -->
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface whitespace-nowrap">Promised vs Actual Payments</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums shrink-0 whitespace-nowrap">74% collected</span>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Expected Payments</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">₹23,90,000</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container">
+                  <div class="h-3 rounded-full bg-light-primary" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Collected Payments</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary tabular-nums">₹17,68,600</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-container">
+                  <div class="h-3 rounded-full bg-light-secondary" style="width: 74%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-light-surface-container flex justify-between text-body-sm text-light-on-surface-variant">
+              <span data-design-text-token="body-sm">Pending Collection</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-status-overdue-text tabular-nums">₹6,21,400</span>
+            </div>
+          </article>
+
+          <!-- Commitment Status Distribution -->
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-5 shadow-sm flex flex-col gap-4">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Status Distribution (142)</h2>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="flex items-center justify-between p-2 rounded bg-status-fulfilled-bg text-status-fulfilled-text">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Fulfilled</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums">74</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-status-open-bg text-status-open-text">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Open</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums">28</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-status-partial-bg text-status-partial-text">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Partial</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums">14</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-status-due-bg text-status-due-text">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Due Today</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums">11</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-status-overdue-bg text-status-overdue-text">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Overdue</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums">9</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-status-rescheduled-bg text-status-rescheduled-text">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Rescheduled</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm tabular-nums">6</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Charts Row 2: Monthly Trend & Rep Performance -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-5 shadow-sm flex flex-col gap-4">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Monthly Commitment Fulfilment Trend</h2>
+            <div class="grid grid-cols-6 gap-3 items-end h-40 pt-4">
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">66%</span>
+                <div class="w-full bg-light-secondary/30 rounded-t" style="height: 66%;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Jul</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">70%</span>
+                <div class="w-full bg-light-secondary/40 rounded-t" style="height: 70%;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Aug</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">72%</span>
+                <div class="w-full bg-light-secondary/60 rounded-t" style="height: 72%;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sep</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">75%</span>
+                <div class="w-full bg-light-secondary/80 rounded-t" style="height: 75%;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Oct</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">74%</span>
+                <div class="w-full bg-light-secondary rounded-t" style="height: 74%;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Nov</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent tabular-nums">78%</span>
+                <div class="w-full bg-accent rounded-t" style="height: 78%;"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Dec</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Representative Performance</h2>
+              <a href="../w5-team-performance/TeamPerformance.html" class="text-label-md font-label text-light-secondary hover:underline">Full ranking</a>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Demo Representative (Pune West)</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent tabular-nums">82%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container">
+                  <div class="h-2.5 rounded-full bg-accent" style="width: 82%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Demo Rep Two (Mumbai South)</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary tabular-nums">76%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container">
+                  <div class="h-2.5 rounded-full bg-light-secondary" style="width: 76%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Demo Rep Three (Nashik &amp; Thane)</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-status-due-text tabular-nums">68%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container">
+                  <div class="h-2.5 rounded-full bg-status-due" style="width: 68%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Commitments Requiring Immediate Attention -->
+        <section class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Commitments Requiring Immediate Attention</h2>
+            <a href="../w2-commitment-management/CommitmentManagement.html" class="text-label-md font-label text-light-secondary hover:underline">View all commitments</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-3 text-label-md font-label text-light-on-surface-variant">ID</th>
+                  <th class="px-4 py-3 text-label-md font-label text-light-on-surface-variant">Customer</th>
+                  <th class="px-4 py-3 text-label-md font-label text-light-on-surface-variant">Rep</th>
+                  <th class="px-4 py-3 text-label-md font-label text-light-on-surface-variant text-right">Expected</th>
+                  <th class="px-4 py-3 text-label-md font-label text-light-on-surface-variant text-right">Actual</th>
+                  <th class="px-4 py-3 text-label-md font-label text-light-on-surface-variant">Status</th>
+                  <th class="px-4 py-3 text-label-md font-label text-light-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-surface-container">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3 font-mono text-mono-md text-light-primary">CMT-2026-1031</td>
+                  <td class="px-4 py-3 text-title-sm font-title text-light-on-surface">Evergreen Trade Co.</td>
+                  <td class="px-4 py-3 text-body-md font-body text-light-on-surface-variant">Demo Rep Three</td>
+                  <td class="px-4 py-3 text-body-md font-body text-right tabular-nums">₹1,20,000</td>
+                  <td class="px-4 py-3 text-body-md font-body text-right tabular-nums">₹0</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-overdue-bg text-status-overdue-text text-label-sm font-label">Overdue</span></td>
+                  <td class="px-4 py-3 text-right"><a href="../w3-web-commitment-details/WebCommitmentDetails.html" class="text-label-md font-label text-light-secondary hover:underline">Review</a></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3 font-mono text-mono-md text-light-primary">CMT-2026-1042</td>
+                  <td class="px-4 py-3 text-title-sm font-title text-light-on-surface">Northstar Wholesale</td>
+                  <td class="px-4 py-3 text-body-md font-body text-light-on-surface-variant">Demo Representative</td>
+                  <td class="px-4 py-3 text-body-md font-body text-right tabular-nums">₹2,50,000</td>
+                  <td class="px-4 py-3 text-body-md font-body text-right tabular-nums">₹1,50,000</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-partial-bg text-status-partial-text text-label-sm font-label">Partially Fulfilled</span></td>
+                  <td class="px-4 py-3 text-right"><a href="../w3-web-commitment-details/WebCommitmentDetails.html" class="text-label-md font-label text-light-secondary hover:underline">Review</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    ['f-date','f-region','f-territory','f-rep','f-customer','f-type','f-status'].forEach(function (id) {
+      document.getElementById(id).addEventListener('change', function () {
+        var rep = document.getElementById('f-rep').value;
+        if (rep === 'Demo Representative') {
+          document.getElementById('kpi-total').textContent = '29';
+          document.getElementById('kpi-pending').textContent = '11';
+          document.getElementById('kpi-due').textContent = '3';
+          document.getElementById('kpi-overdue').textContent = '2';
+          document.getElementById('kpi-fulfilled').textContent = '11';
+          document.getElementById('kpi-rate').textContent = '82.0%';
+        } else {
+          document.getElementById('kpi-total').textContent = '142';
+          document.getElementById('kpi-pending').textContent = '48';
+          document.getElementById('kpi-due').textContent = '11';
+          document.getElementById('kpi-overdue').textContent = '9';
+          document.getElementById('kpi-fulfilled').textContent = '74';
+          document.getElementById('kpi-rate').textContent = '78.4%';
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

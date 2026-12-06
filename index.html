@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1b2b">
+    <meta name="description" content="PromiseTrack helps field sales teams capture customer commitments, follow up on time, and understand fulfilment.">
+    <title>PromiseTrack — Commitments, kept in view.</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #102437;
+        --muted: #607286;
+        --paper: #f7f9f8;
+        --white: #fff;
+        --teal: #0f766e;
+        --teal-dark: #0a5d57;
+        --line: #e2e9e7;
+        --navy: #0b1b2b;
+        --lime: #c9ef9a;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; color: var(--ink); background: var(--paper); }
+      a { color: inherit; }
+      .skip-link {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 2;
+        padding: 10px 14px;
+        transform: translateY(-150%);
+        border-radius: 8px;
+        color: var(--white);
+        background: var(--navy);
+      }
+      .skip-link:focus { transform: translateY(0); }
+      .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+      .topbar { height: 76px; border-bottom: 1px solid rgb(255 255 255 / 12%); }
+      .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--white); font-size: 17px; font-weight: 700; text-decoration: none; }
+      .brand-mark {
+        display: grid;
+        width: 35px;
+        height: 35px;
+        place-items: center;
+        border: 1px solid rgb(201 239 154 / 50%);
+        border-radius: 11px;
+        color: var(--lime);
+        font-size: 20px;
+      }
+      .topbar nav { display: flex; align-items: center; gap: 28px; color: #c0cbd3; font-size: 13px; }
+      .topbar nav a { text-decoration: none; }
+      .topbar nav a:hover, .topbar nav a:focus-visible { color: var(--white); }
+      .topbar .nav-cta { padding: 10px 15px; border: 1px solid rgb(255 255 255 / 25%); border-radius: 8px; color: var(--white); }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        color: var(--white);
+        background:
+          radial-gradient(ellipse at 82% 18%, rgb(15 118 110 / 26%), transparent 36%),
+          linear-gradient(125deg, #0b1b2b 0%, #102a3a 62%, #0c3034 100%);
+      }
+      .hero::after {
+        position: absolute;
+        top: 115px;
+        right: max(calc((100vw - 1200px) / 2), 3vw);
+        width: 340px;
+        height: 340px;
+        border: 1px solid rgb(201 239 154 / 12%);
+        border-radius: 50%;
+        content: "";
+        box-shadow: 0 0 0 45px rgb(201 239 154 / 3%), 0 0 0 95px rgb(201 239 154 / 2%);
+        pointer-events: none;
+      }
+      .hero-content { position: relative; z-index: 1; display: grid; min-height: 580px; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; padding-block: 74px 88px; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+      .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
+      h1 { max-width: 660px; margin: 22px 0 20px; font-size: clamp(42px, 6vw, 68px); font-weight: 600; letter-spacing: -.055em; line-height: 1.03; }
+      h1 span { color: var(--lime); }
+      .hero-copy { max-width: 530px; margin: 0; color: #c2cdd5; font-size: 17px; line-height: 1.75; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+      .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 1px solid transparent; border-radius: 8px; font-size: 13px; font-weight: 650; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+      .button:hover { transform: translateY(-2px); }
+      .button:focus-visible, a:focus-visible { outline: 3px solid #6ccac0; outline-offset: 3px; }
+      .button-primary { color: #102437; background: var(--lime); }
+      .button-primary:hover { background: #d7f6b2; }
+      .button-secondary { border-color: rgb(255 255 255 / 22%); color: var(--white); background: rgb(255 255 255 / 4%); }
+      .hero-note { margin-top: 19px; color: #9cabb7; font-size: 12px; }
+      .product-card { position: relative; max-width: 390px; justify-self: end; padding: 18px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 15px; background: rgb(255 255 255 / 7%); box-shadow: 0 28px 80px rgb(0 0 0 / 22%); backdrop-filter: blur(12px); transform: rotate(1deg); }
+      .product-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+      .product-card-title { color: #e8eff0; font-size: 12px; font-weight: 650; }
+      .live-pill { display: inline-flex; align-items: center; gap: 6px; color: #ccebb7; font-size: 10px; }
+      .live-pill::before { width: 6px; height: 6px; border-radius: 50%; background: #91d276; content: ""; }
+      .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .metric { padding: 14px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 9px; background: rgb(4 21 34 / 30%); }
+      .metric-label { color: #aebdc6; font-size: 10px; }
+      .metric-value { margin-top: 8px; color: var(--white); font-size: 23px; font-weight: 600; letter-spacing: -.04em; }
+      .metric-value small { color: #a5e0d1; font-size: 10px; font-weight: 500; letter-spacing: 0; }
+      .card-feed { margin-top: 13px; padding: 14px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 9px; background: rgb(4 21 34 / 30%); }
+      .feed-heading { display: flex; justify-content: space-between; margin-bottom: 12px; color: #d9e3e5; font-size: 10px; font-weight: 650; }
+      .feed-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding-block: 10px; border-top: 1px solid rgb(255 255 255 / 8%); }
+      .feed-name { color: #ecf1f1; font-size: 10px; font-weight: 600; }
+      .feed-sub { margin-top: 4px; color: #91a1ac; font-size: 9px; }
+      .feed-status { padding: 5px 8px; border-radius: 20px; color: #f2d5a8; background: rgb(189 117 37 / 19%); font-size: 9px; }
+      .section { padding-block: 94px; }
+      .section-heading { max-width: 650px; margin-bottom: 38px; }
+      .section-label { color: var(--teal); font-size: 11px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+      h2 { margin: 12px 0; font-size: clamp(30px, 4vw, 43px); font-weight: 600; letter-spacing: -.045em; line-height: 1.14; }
+      .section-intro { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+      .feature { min-height: 205px; padding: 24px; border: 1px solid var(--line); border-radius: 11px; background: var(--white); }
+      .feature-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 10px; color: var(--teal-dark); background: #e6f5ee; font-size: 17px; font-weight: 700; }
+      .feature h3 { margin: 21px 0 8px; font-size: 16px; letter-spacing: -.02em; }
+      .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+      .journey { color: var(--white); background: #102437; }
+      .journey .section-label { color: var(--lime); }
+      .journey .section-intro { color: #afbdc7; }
+      .journey-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 48px; }
+      .journey-step { position: relative; padding: 0 20px 0 0; }
+      .journey-step:not(:last-child)::after { position: absolute; top: 16px; left: 43px; width: calc(100% - 52px); height: 1px; background: rgb(255 255 255 / 15%); content: ""; }
+      .step-number { position: relative; z-index: 1; display: grid; width: 33px; height: 33px; place-items: center; border: 1px solid rgb(201 239 154 / 44%); border-radius: 50%; color: var(--lime); background: #102437; font-size: 11px; }
+      .journey-step h3 { margin: 18px 0 7px; font-size: 14px; }
+      .journey-step p { max-width: 205px; margin: 0; color: #afbdc7; font-size: 12px; line-height: 1.7; }
+      .outcomes { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 68px; }
+      .outcome-note { padding: 26px; border: 1px solid #d5e6dc; border-radius: 12px; background: #edf6ef; }
+      .outcome-note strong { display: block; color: var(--teal-dark); font-size: 12px; letter-spacing: .03em; }
+      .outcome-note p { margin: 10px 0 0; color: #405e58; font-size: 14px; line-height: 1.7; }
+      .metric-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .metric-item { padding: 19px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+      .metric-item span { display: block; color: var(--muted); font-size: 11px; }
+      .metric-item strong { display: block; margin-top: 9px; color: var(--ink); font-size: 16px; }
+      .docs { padding-top: 4px; }
+      .docs-panel { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 30px; border: 1px solid var(--line); border-radius: 13px; background: var(--white); }
+      .docs-panel h2 { margin: 0; font-size: 22px; }
+      .docs-panel p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+      .doc-links { display: flex; flex-wrap: wrap; gap: 9px; }
+      .doc-link { padding: 11px 13px; border: 1px solid var(--line); border-radius: 8px; color: var(--teal-dark); font-size: 12px; font-weight: 650; text-decoration: none; white-space: nowrap; }
+      .doc-link:hover { border-color: #9bc8b1; background: #f4faf6; }
+      footer { padding-block: 27px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+      @media (max-width: 760px) {
+        .container { width: min(100% - 36px, 560px); }
+        .topbar { height: 66px; }
+        .topbar nav { gap: 16px; }
+        .topbar nav a:not(.nav-cta) { display: none; }
+        .hero-content { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 66px; }
+        .product-card { width: 100%; max-width: 480px; justify-self: start; transform: none; }
+        .hero::after { top: 330px; right: -200px; }
+        .section { padding-block: 68px; }
+        .features { grid-template-columns: 1fr; }
+        .feature { min-height: 0; }
+        .journey-list { grid-template-columns: repeat(2, 1fr); gap: 32px 12px; }
+        .journey-step:nth-child(2)::after { display: none; }
+        .outcomes { grid-template-columns: 1fr; gap: 27px; }
+        .docs-panel { align-items: flex-start; flex-direction: column; padding: 23px; }
+      }
+      @media (max-width: 420px) {
+        .container { width: calc(100% - 30px); }
+        .hero-content { padding-block: 54px; }
+        h1 { font-size: 43px; }
+        .hero-copy { font-size: 15px; }
+        .journey-list { grid-template-columns: 1fr; }
+        .journey-step::after { display: none; }
+        .metric-list { grid-template-columns: 1fr 1fr; }
+        .metric-item { padding: 15px; }
+        .footer-inner { flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="hero">
+      <div class="topbar">
+        <div class="container topbar-inner">
+          <a class="brand" href="#" aria-label="PromiseTrack home">
+            <span class="brand-mark" aria-hidden="true">↗</span>
+            <span>PromiseTrack</span>
+          </a>
+          <nav aria-label="Main navigation">
+            <a href="#product">Product</a>
+            <a href="#journey">User journey</a>
+            <a href="#metrics">Success metrics</a>
+            <a class="nav-cta" href="Prototype%20Screens/code.html">View prototype <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </div>
+
+      <main id="main" class="container hero-content">
+        <div>
+          <span class="eyebrow">Field sales, in sync</span>
+          <h1>Commitments,<br><span>kept in view.</span></h1>
+          <p class="hero-copy">A clearer way for field sales teams to capture customer promises, follow up on time, and see what actually gets fulfilled.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="Prototype%20Screens/code.html">Explore the interactive prototype <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#product">Explore the product</a>
+          </div>
+          <p class="hero-note">Portfolio case study · Mobile representative app + manager portal</p>
+        </div>
+
+        <aside class="product-card" aria-label="Illustrative PromiseTrack dashboard preview">
+          <div class="product-card-head">
+            <span class="product-card-title">Commitment intelligence</span>
+            <span class="live-pill">Team overview</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><div class="metric-label">Commitments tracked</div><div class="metric-value">248</div></div>
+            <div class="metric"><div class="metric-label">Fulfilled on time</div><div class="metric-value">76<small>% this month</small></div></div>
+          </div>
+          <div class="card-feed">
+            <div class="feed-heading"><span>Needs attention</span><span>View all&nbsp; →</span></div>
+            <div class="feed-row">
+              <div><div class="feed-name">Northstar Wholesale</div><div class="feed-sub">Demo Representative · Follow-up today</div></div>
+              <span class="feed-status">Due soon</span>
+            </div>
+            <div class="feed-row">
+              <div><div class="feed-name">Evergreen Trade Co.</div><div class="feed-sub">Demo Rep Three · Past due</div></div>
+              <span class="feed-status">Overdue</span>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </header>
+
+    <section id="product" class="section container">
+      <div class="section-heading">
+        <span class="section-label">The product</span>
+        <h2>One shared view, from promise to outcome.</h2>
+        <p class="section-intro">PromiseTrack brings commitment capture, timely follow-up, and fulfilment visibility into one workflow—without trying to replace the sales tools teams already use.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">＋</span>
+          <h3>Capture in the moment</h3>
+          <p>Record the customer, commitment, expected value, and due date in a fast, mobile-first flow.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">↻</span>
+          <h3>Follow through</h3>
+          <p>Keep upcoming and overdue commitments visible, with reminders that help reps take the next step.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">⌁</span>
+          <h3>Close the loop</h3>
+          <p>Record actual outcomes and give managers a consolidated view of fulfilment and exceptions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="journey" class="section journey">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Designed for the field</span>
+          <h2>A practical path from conversation to confirmation.</h2>
+          <p class="section-intro">The prototype connects the representative’s mobile workflow with the manager’s web view.</p>
+        </div>
+        <div class="journey-list">
+          <article class="journey-step"><span class="step-number">01</span><h3>Capture</h3><p>Log what the customer committed to, with a clear expected date.</p></article>
+          <article class="journey-step"><span class="step-number">02</span><h3>Follow up</h3><p>See due and overdue items, then record each customer touchpoint.</p></article>
+          <article class="journey-step"><span class="step-number">03</span><h3>Record outcome</h3><p>Compare the original promise with the actual result and remarks.</p></article>
+          <article class="journey-step"><span class="step-number">04</span><h3>Understand</h3><p>Give managers a team-level view of progress, delays, and fulfilment.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="metrics" class="section container">
+      <div class="outcomes">
+        <div>
+          <span class="section-label">Measure what matters</span>
+          <h2>Did the promise happen on time?</h2>
+          <p class="section-intro">The product is designed around verified outcomes—not just the number of records entered.</p>
+        </div>
+        <div>
+          <div class="outcome-note">
+            <strong>North Star metric</strong>
+            <p>Percentage of verified customer commitments fulfilled within the agreed timeline, tracked month over month.</p>
+          </div>
+          <div class="metric-list" style="margin-top: 11px">
+            <div class="metric-item"><span>Leading indicator</span><strong>Commitments per active rep</strong></div>
+            <div class="metric-item"><span>Leading indicator</span><strong>On-time follow-up rate</strong></div>
+            <div class="metric-item"><span>Guardrail</span><strong>Commitment drop-off</strong></div>
+            <div class="metric-item"><span>Guardrail</span><strong>Outcome verification failures</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section docs container">
+      <div class="docs-panel">
+        <div>
+          <h2>Explore the project</h2>
+          <p>Review the product context and delivery plan, or open the interactive prototype with sample data.</p>
+        </div>
+        <div class="doc-links">
+          <a class="doc-link" href="Prototype%20Screens/code.html">Interactive prototype ↗</a>
+          <a class="doc-link" href="context.md">Product context</a>
+          <a class="doc-link" href="plan.md">Implementation plan</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>PromiseTrack · Product portfolio project</span>
+        <span>Prototype screens use illustrative sample data. No production service is connected.</span>
+      </div>
+    </footer>
+  </body>
+</html>

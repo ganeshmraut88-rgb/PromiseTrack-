@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M8 - Record Actual Outcome | PromiseTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0F766E',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#CCFBF1',
+        'on-accent-container': '#115E59',
+        'status-open': '#1D4ED8',
+        'status-open-bg': '#DBEAFE',
+        'status-open-text': '#1E3A8A',
+        'status-due': '#C2410C',
+        'status-due-bg': '#FFEDD5',
+        'status-due-text': '#9A3412',
+        'status-overdue': '#B91C1C',
+        'status-overdue-bg': '#FEE2E2',
+        'status-overdue-text': '#7F1D1D',
+        'status-fulfilled': '#15803D',
+        'status-fulfilled-bg': '#DCFCE7',
+        'status-fulfilled-text': '#14532D',
+        'status-partial': '#7E22CE',
+        'status-partial-bg': '#F3E8FF',
+        'status-partial-text': '#581C87',
+        'status-rescheduled': '#475569',
+        'status-rescheduled-bg': '#F1F5F9',
+        'status-rescheduled-text': '#334155',
+        'light-primary': '#0F2942',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9F1FF',
+        'light-on-primary-container': '#0F2942',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#002682',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#003732',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E6E8EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E2EA',
+        'light-on-surface-variant': '#43474D',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C3C6CE',
+        'light-inverse-surface': '#0F2942',
+        'light-inverse-on-surface': '#F7F9FB',
+        'light-inverse-primary': '#B0C9E8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'desktop-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-primary text-light-on-primary px-4 h-14 flex items-center justify-between shadow-sm">
+      <div class="flex items-center gap-2">
+        <a href="../m6-commitment-details/CommitmentDetails.html" aria-label="Back to Commitment Details" class="inline-flex items-center justify-center w-10 h-10 -ml-2 rounded hover:bg-light-secondary transition-colors">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md">Record Actual Outcome</h1>
+      </div>
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-inverse-primary">CMT-2026-1042</span>
+    </header>
+
+    <main class="px-4 pt-4 flex flex-col gap-4">
+      <!-- Original Preserved Commitment -->
+      <section class="bg-light-surface-container-low rounded-md border border-light-outline-variant p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Original Commitment (Read-only)</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">10 Dec 2026</span>
+        </div>
+        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Northstar Wholesale • Future Order</h2>
+        <div class="flex items-center gap-6 pt-1">
+          <div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Expected Value: </span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">₹2,50,000</span>
+          </div>
+          <div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qty: </span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">500 units</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Outcome Form -->
+      <form id="outcome-form" class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-4" novalidate>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Outcome Status *</span>
+          <select id="outcome-status" class="w-full min-h-[44px] px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+            <option value="Partially Fulfilled" selected>Partially Fulfilled</option>
+            <option value="Fulfilled">Fulfilled</option>
+            <option value="Not Fulfilled">Not Fulfilled</option>
+            <option value="Rescheduled">Rescheduled</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Unable to Verify">Unable to Verify</option>
+          </select>
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Actual Qty (units)</span>
+            <input id="actual-qty" type="number" inputmode="numeric" value="300" class="w-full min-h-[44px] px-3 py-2.5 rounded border border-light-outline-variant text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Actual Order Value (₹)</span>
+            <input id="actual-val" type="number" inputmode="numeric" value="150000" class="w-full min-h-[44px] px-3 py-2.5 rounded border border-light-outline-variant text-body-md tabular-nums">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Payment Received (₹)</span>
+            <input id="actual-pay" type="number" inputmode="numeric" value="150000" class="w-full min-h-[44px] px-3 py-2.5 rounded border border-light-outline-variant text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Actual Date *</span>
+            <input id="actual-date" type="date" value="2026-12-04" class="w-full min-h-[44px] px-3 py-2.5 rounded border border-light-outline-variant text-body-md tabular-nums">
+          </label>
+        </div>
+
+        <!-- Live Comparison -->
+        <div class="bg-status-partial-bg rounded p-3 flex items-center justify-between">
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-status-partial-text">Expected vs Actual Variance</p>
+            <p id="variance-text" data-design-text-token="title-sm" class="font-title text-title-sm text-status-partial-text tabular-nums">-₹1,00,000 (60% fulfilled)</p>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-status-partial-text" aria-hidden="true">compare_arrows</span>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Outcome Remarks / Reason *</span>
+          <textarea id="outcome-remarks" rows="2" class="w-full px-3 py-2 rounded border border-light-outline-variant text-body-md">Customer took 300 units in first lot; remaining 200 units pending warehouse space.</textarea>
+        </label>
+
+        <button type="submit" class="mt-1 w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Actual Outcome</span>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    var expectedVal = 250000;
+    document.getElementById('actual-val').addEventListener('input', function () {
+      var actual = parseInt(this.value || '0', 10);
+      var diff = actual - expectedVal;
+      var pct = Math.round((actual / expectedVal) * 100);
+      var sign = diff >= 0 ? '+' : '-';
+      var absDiff = Math.abs(diff).toLocaleString('en-IN');
+      document.getElementById('variance-text').textContent = sign + '₹' + absDiff + ' (' + pct + '% fulfilled)';
+    });
+    document.getElementById('outcome-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.location.href = '../m6-commitment-details/CommitmentDetails.html';
+    });
+  </script>
+
+
+</body></html>

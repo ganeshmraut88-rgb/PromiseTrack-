@@ -1,0 +1,14 @@
+{
+  "name": "promisetrack-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PromiseTrack field-sales commitment tracking portfolio prototype",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node --check scripts/serve.mjs && node scripts/check-prototype.mjs"
+  }
+}
