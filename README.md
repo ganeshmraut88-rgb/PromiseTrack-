@@ -138,3 +138,15 @@ See the detailed [implementation plan](./plan.md).
 ## Sample data and privacy
 
 All names and contact details in the screens are illustrative placeholders. No real customer contact numbers or street addresses are included. Do not enter real customer information into the prototype.
+
+## Project screenshots
+
+These visuals show the product story from the field-sales problem through the proposed experience and feature priorities.
+
+| **01 · Product overview** | **02 · User personas and journey** |
+|---|---|
+| <img src="./Project%20screenshot/PromiseTrack1.png" alt="PromiseTrack overview: users, problem, key challenges, workflow, and intended outcomes" width="100%"> | <img src="./Project%20screenshot/PromiseTrack2.png" alt="Illustrative field representative and sales manager personas with the customer journey" width="100%"> |
+
+| **03 · Product strategy and prioritisation** | **04 · Mobile and manager experience** |
+|---|---|
+| <img src="./Project%20screenshot/PromiseTrack3.png" alt="PromiseTrack core capabilities, illustrative RICE prioritisation, and north star metric" width="100%"> | <img src="./Project%20screenshot/PromiseTrack4.png" alt="PromiseTrack representative mobile app and sales manager web portal experience" width="100%"> |
